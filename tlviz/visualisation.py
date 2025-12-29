@@ -688,7 +688,7 @@ def core_element_plot(cp_tensor, dataset, normalised=False, ax=None):
     ax.legend()
     ax.set_xlabel("Core element")
     ax.set_ylabel("Value")
-    
+
     ymin, ymax = ax.get_ylim()
     ymin = min(ymin, 0)
     ymax = max(ymax, 1.1)
@@ -738,7 +738,7 @@ def _get_core_tensor_index(slab_idx, slice_mode):
 
 
 def _apply_diverging_cmap(selected_slab, vmax, cmap):
-    cmap = cm.get_cmap(cmap)
+    cmap = plt.get_cmap(cmap) # cm.get_cmap removed in matplotlib 3.9
     scaled_slab = (selected_slab + vmax) / (2 * vmax)
     scaled_slab[scaled_slab > 1] = 1
     scaled_slab[scaled_slab < 0] = 0
